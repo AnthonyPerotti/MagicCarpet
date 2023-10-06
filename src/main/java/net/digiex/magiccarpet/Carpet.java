@@ -164,6 +164,10 @@ public class Carpet {
         switch (type) {
         case AIR:
             return true;
+        case CAVE_AIR:
+            return true;
+        case VOID_AIR:
+            return true;
         case WATER:
             return canChangeLiquids("water");
         case LEGACY_STATIONARY_WATER:
