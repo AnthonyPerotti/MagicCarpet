@@ -23,7 +23,7 @@ public final class Plugins {
 
     private void getVault() {
         final Plugin p = plugin.getServer().getPluginManager().getPlugin("Vault");
-        if (p == null || !(p instanceof net.milkbowl.vault.Vault))
+        if (p == null)
             return;
         final RegisteredServiceProvider<net.milkbowl.vault.economy.Economy> rsp = Bukkit.getServer().getServicesManager().getRegistration(net.milkbowl.vault.economy.Economy.class);
         if (rsp == null)
