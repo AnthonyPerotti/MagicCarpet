@@ -4,9 +4,10 @@ import java.util.Set;
 
 import org.bukkit.Location;
 
-import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
-import com.sk89q.worldguard.protection.ApplicableRegionSet;
-import com.sk89q.worldguard.protection.managers.RegionManager;
+import com.sk89q.worldedit.bukkit.BukkitAdapter;
+import com.sk89q.worldguard.LocalPlayer;
+import com.sk89q.worldguard.protection.flags.Flags;
+import com.sk89q.worldguard.protection.regions.RegionQuery;
 
 /*
  * Magic Carpet 2.4 Copyright (C) 2012-2014 Android, Celtic Minstrel, xzKinGzxBuRnzx
@@ -26,18 +27,13 @@ import com.sk89q.worldguard.protection.managers.RegionManager;
  */
 public class WorldGuard {
 
-    private static WorldGuardPlugin worldGuard;
-
-    public WorldGuard(final WorldGuardPlugin w) {
-        worldGuard = w;
-    }
-
     public static boolean canFlyHere(final Location location) {
         try {
-            final RegionManager regionManager = worldGuard.getRegionManager(location.getWorld());
-            final ApplicableRegionSet set = regionManager.getApplicableRegions(location);
-            final Set<String> flag = set.getFlag(com.sk89q.worldguard.protection.flags.DefaultFlag.BLOCKED_CMDS);
-            for (final String blocked : flag) {
+            final RegionQuery query = com.sk89q.worldguard.WorldGuard.getInstance().getPlatform().getRegionContainer().createQuery();
+            final Set<String> blockedCommands = query.queryValue(BukkitAdapter.adapt(location), (LocalPlayer) null, Flags.BLOCKED_CMDS);
+            if (blockedCommands == null)
+                return true;
+            for (final String blocked : blockedCommands) {
                 if (blocked == null)
                     continue;
                 if (blocked.contains("/mc") || blocked.contains("/magiccarpet"))
