@@ -8,7 +8,7 @@
     <packaging>jar</packaging>
 
     <name>MagicCarpet</name>
-    <url>https://github.com/Digiex/MagicCarpet</url>
+    <url>https://github.com/Parallel-Galaxy/MagicCarpet</url>
     <description>A Bukkit Plugin for Minecraft.</description>
 
     <properties>
@@ -34,7 +34,7 @@
 
     <issueManagement>
         <system>GitHub Issues</system>
-        <url>https://github.com/Digiex/MagicCarpet/issues</url>
+        <url>https://github.com/Parallel-Galaxy/MagicCarpet/issues</url>
     </issueManagement>
 
     <dependencies>
@@ -66,7 +66,7 @@
         <dependency>
             <groupId>fr.neatmonster</groupId>
             <artifactId>nocheatplus</artifactId>
-            <version>3.11.1</version>
+            <version>3.16.0</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/lib/NoCheatPlus.jar</systemPath>
         </dependency>

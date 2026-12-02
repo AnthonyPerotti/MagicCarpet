@@ -2,7 +2,7 @@ name: MagicCarpet
 main: net.digiex.magiccarpet.MagicCarpet
 version: ${project.version}
 api-version: '26.3'
-website: http://dev.bukkit.org/server-mods/magiccarpet/
+website: https://github.com/Parallel-Galaxy/MagicCarpet/releases
 description: Take yourself wonder by wonder on a carpet made of glass.
 load: POSTWORLD
 authors: [Android, Celtic Minstrel, and xzKinGzxBuRnzx]

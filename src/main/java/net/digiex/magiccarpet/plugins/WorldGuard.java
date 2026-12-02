@@ -3,9 +3,11 @@ package net.digiex.magiccarpet.plugins;
 import java.util.Set;
 
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 
 import com.sk89q.worldedit.bukkit.BukkitAdapter;
 import com.sk89q.worldguard.LocalPlayer;
+import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
 import com.sk89q.worldguard.protection.flags.Flags;
 import com.sk89q.worldguard.protection.regions.RegionQuery;
 
@@ -27,10 +29,12 @@ import com.sk89q.worldguard.protection.regions.RegionQuery;
  */
 public class WorldGuard {
 
-    public static boolean canFlyHere(final Location location) {
+    public static boolean canFlyHere(final Player player, final Location location) {
         try {
             final RegionQuery query = com.sk89q.worldguard.WorldGuard.getInstance().getPlatform().getRegionContainer().createQuery();
-            final Set<String> blockedCommands = query.queryValue(BukkitAdapter.adapt(location), (LocalPlayer) null, Flags.BLOCKED_CMDS);
+            // Querying as the player lets region members/owners and bypass permissions apply.
+            final LocalPlayer localPlayer = player == null ? null : WorldGuardPlugin.inst().wrapPlayer(player);
+            final Set<String> blockedCommands = query.queryValue(BukkitAdapter.adapt(location), localPlayer, Flags.BLOCKED_CMDS);
             if (blockedCommands == null)
                 return true;
             for (final String blocked : blockedCommands) {
